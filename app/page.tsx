@@ -1,6 +1,6 @@
 import IdeeenBord from "@/components/IdeeenBord";
 
-// voor de branch prd
+// voor vercel een change
 export default function Home() {
     return (
         <main>
