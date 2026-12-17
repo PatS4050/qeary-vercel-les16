@@ -11,7 +11,9 @@ import {CATEGORIEEN, type Categorie} from "@/lib/ideeen";
 export default function IdeeenBord() {
     const [categorie, setCategorie] = useState<Categorie | null>(null);
     // TODO (React Query): gebruik isPending, isError en data van de query.
-    const ideeen = useIdeeen(categorie);
+    // DONE
+    // const ideeen = useIdeeen(categorie);
+    const { isPending, isError, data } = useIdeeen(categorie);
 
     return (
         <section className="card">
@@ -28,11 +30,11 @@ export default function IdeeenBord() {
                 ))}
             </div>
 
-            {ideeen.isPending && <p>Ideeën worden geladen…</p>}
-            {ideeen.isError && <p className="fout">De ideeën konden niet worden geladen.</p>}
-            {ideeen.data && (
+            {isPending && <p>Ideeën worden geladen…</p>}
+            {isError && <p className="fout">De ideeën konden niet worden geladen.</p>}
+            {data && (
                 <ul className="ideeen">
-                    {ideeen.data.map((idee) => (
+                    {data.map((idee) => (
                         <li key={idee.id}>
                             <div>
                                 <strong>{idee.titel}</strong>
