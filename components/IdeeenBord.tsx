@@ -8,6 +8,7 @@ import StemKnop from "@/components/StemKnop";
 /**
  * Client Component: de gekozen categorie is client state (useState),
  * de ideeën zijn server state.
+ * via local wordt ze opgenomen in de lijst. op de Vercel test gebeurt dat niet. Serverstate wordt daar niet opgehaald
  */
 export default function IdeeenBord() {
     const [categorie, setCategorie] = useState<Categorie | null>(null);
