@@ -15,6 +15,7 @@ import {useQuery} from "@tanstack/react-query";
  * keurt de lint-regel van React af.
  *
  * TODO (React Query): vervang deze hook door useQuery.
+ * CHECKED
  */
 
 export function useIdeeen(categorie: Categorie | null) {

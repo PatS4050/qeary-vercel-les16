@@ -11,5 +11,5 @@ export default function Providers({children}: { children: ReactNode}) {
             {children}
             <ReactQueryDevtools initialIsOpen={false}/>
         </QueryClientProvider>
-    )
+    );
 }
