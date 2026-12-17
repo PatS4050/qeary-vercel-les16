@@ -1,6 +1,7 @@
+import GeheimMelding from "@/components/GeheimMelding";
 import IdeeenBord from "@/components/IdeeenBord";
+import IdeeFormulier from "@/components/IdeeFormulier";
 
-// voor vercel een change
 export default function Home() {
     return (
         <main>
@@ -8,6 +9,8 @@ export default function Home() {
                 <h1>Ideeënbord</h1>
                 <p>Wat moet er beter of leuker aan de opleiding? Deel je idee en stem op je favorieten.</p>
             </header>
+            <GeheimMelding/>
+            <IdeeFormulier/>
             <IdeeenBord/>
         </main>
     );

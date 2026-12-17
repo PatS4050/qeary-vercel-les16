@@ -3,6 +3,7 @@
 import {useState} from "react";
 import {useIdeeen} from "@/hooks/useIdeeen";
 import {CATEGORIEEN, type Categorie} from "@/lib/ideeen";
+import StemKnop from "@/components/StemKnop";
 
 /**
  * Client Component: de gekozen categorie is client state (useState),
@@ -32,7 +33,8 @@ export default function IdeeenBord() {
 
             {isPending && <p>Ideeën worden geladen…</p>}
             {isError && <p className="fout">De ideeën konden niet worden geladen.</p>}
-            {data && (
+            {data && data.length === 0 && <p>Nog geen ideeën in deze categorie.</p>}
+            {data && data.length > 0 && (
                 <ul className="ideeen">
                     {data.map((idee) => (
                         <li key={idee.id}>
@@ -40,7 +42,7 @@ export default function IdeeenBord() {
                                 <strong>{idee.titel}</strong>
                                 <span className="label">{idee.categorie}</span>
                             </div>
-                            <span>▲ {idee.stemmen}</span>
+                            <StemKnop id={idee.id} stemmen={idee.stemmen}/>
                         </li>
                     ))}
                 </ul>
